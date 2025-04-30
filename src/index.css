@@ -59,6 +59,9 @@
 
   body {
     @apply bg-ansari-black text-ansari-white font-tajawal;
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(40, 40, 40, 0.2) 0%, transparent 30%),
+      radial-gradient(circle at 90% 80%, rgba(40, 40, 40, 0.2) 0%, transparent 30%);
   }
 }
 
@@ -68,18 +71,47 @@
   }
   
   .section-title {
-    @apply text-4xl font-bold mb-10 text-right;
+    @apply text-4xl font-bold mb-10 text-right relative after:content-[''] after:absolute after:right-0 after:-bottom-3 after:w-20 after:h-1 after:bg-ansari-green after:rounded;
   }
   
   .nav-link {
-    @apply transition-colors duration-200 text-lg hover:text-ansari-green;
+    @apply transition-colors duration-200 text-lg hover:text-ansari-green hover:scale-105 transform;
   }
   
   .nav-link.active {
-    @apply text-ansari-green font-medium;
+    @apply text-ansari-green font-medium relative after:content-[''] after:absolute after:-bottom-1 after:right-1/2 after:w-2 after:h-2 after:bg-ansari-green after:rounded-full after:transform after:translate-x-1/2;
   }
   
   .btn-primary {
-    @apply bg-ansari-green hover:bg-opacity-90 text-white font-bold py-3 px-6 rounded-md transition-all duration-300;
+    @apply bg-ansari-green hover:bg-opacity-90 text-white font-bold py-3 px-6 rounded-md transition-all duration-300 hover:shadow-lg hover:shadow-ansari-green/30 hover:-translate-y-1;
+  }
+  
+  .glass-card {
+    @apply bg-ansari-darkgray bg-opacity-70 backdrop-blur-sm border border-white/10 shadow-xl;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-ansari-green to-ansari-cyan bg-clip-text text-transparent;
+  }
+  
+  .glow {
+    @apply relative after:absolute after:inset-0 after:bg-ansari-green after:blur-xl after:opacity-20 after:-z-10;
+  }
+  
+  .shimmer {
+    @apply bg-gradient-to-r from-transparent via-white/10 to-transparent bg-[length:1000px_100%] animate-shimmer;
+  }
+  
+  .dots-bg {
+    background-image: radial-gradient(circle, rgba(76, 175, 80, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  
+  .highlight-card {
+    @apply transition-all duration-300 hover:shadow-xl hover:shadow-ansari-green/20 hover:-translate-y-1;
+  }
+  
+  .divider {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-ansari-green/30 to-transparent my-8;
   }
 }

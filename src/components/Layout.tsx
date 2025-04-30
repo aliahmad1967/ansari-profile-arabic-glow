@@ -1,10 +1,11 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   
   const navItems = [
@@ -15,13 +16,35 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     { path: '/contact', label: 'اتصل بي' },
   ];
 
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 10) {
+        setScrolled(true);
+      } else {
+        setScrolled(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-ansari-black flex flex-col">
-      <header className="bg-ansari-darkgray py-4 shadow-md">
+      <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? 'bg-ansari-black/90 backdrop-blur-md shadow-lg shadow-black/20' : 'bg-ansari-darkgray'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between py-4">
             <Link to="/" className="flex items-center">
-              <img src="/lovable-uploads/dd6f9b88-b6fb-4da8-9fa3-2b852ef2754c.png" alt="الأنصاري" className="h-14" />
+              <div className="relative h-14 w-auto">
+                <img
+                  src="/lovable-uploads/7b41069f-bc7e-451d-8c14-d82cb85687cf.png"
+                  alt="الأنصاري"
+                  className="h-full w-auto object-contain"
+                />
+                <div className="absolute -inset-1 bg-ansari-green blur-md opacity-20 -z-10 rounded-full"></div>
+              </div>
             </Link>
             
             {/* Desktop Navigation */}
@@ -39,7 +62,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             
             {/* Mobile Navigation Button */}
             <button
-              className="md:hidden text-ansari-white"
+              className="md:hidden text-ansari-white focus:outline-none focus:ring-2 focus:ring-ansari-green rounded-md p-2"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -48,12 +71,12 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           
           {/* Mobile Navigation Menu */}
           {mobileMenuOpen && (
-            <nav className="md:hidden mt-4 flex flex-col space-y-4">
+            <nav className="md:hidden mt-4 pb-4 flex flex-col space-y-4 animate-fade-in">
               {navItems.map((item) => (
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`nav-link block text-right ${location.pathname === item.path ? 'active' : ''}`}
+                  className={`nav-link block text-right py-2 px-3 rounded-md ${location.pathname === item.path ? 'active bg-ansari-darkgray' : ''}`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {item.label}
@@ -66,16 +89,83 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       
       <main className="flex-1">{children}</main>
       
-      <footer className="bg-ansari-darkgray py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-right">
+      <footer className="bg-gradient-to-b from-ansari-darkgray to-ansari-black py-12 relative overflow-hidden">
+        <div className="absolute inset-0 dots-bg opacity-10"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="flex flex-col md:flex-row md:justify-between items-center">
-            <p className="text-ansari-white mb-4 md:mb-0">© {new Date().getFullYear()} الأنصاري. جميع الحقوق محفوظة</p>
-            <div className="flex space-x-6 space-x-reverse">
-              <a href="#" className="text-ansari-white hover:text-ansari-green">LinkedIn</a>
-              <a href="#" className="text-ansari-white hover:text-ansari-green">GitHub</a>
-              <a href="#" className="text-ansari-white hover:text-ansari-green">تويتر</a>
+            <div className="mb-8 md:mb-0">
+              <Link to="/" className="flex items-center justify-center md:justify-start">
+                <img 
+                  src="/lovable-uploads/7b41069f-bc7e-451d-8c14-d82cb85687cf.png" 
+                  alt="الأنصاري"
+                  className="h-12"
+                />
+              </Link>
+              <p className="text-ansari-white/70 mt-4 text-center md:text-right">
+                © {new Date().getFullYear()} الأنصاري. جميع الحقوق محفوظة
+              </p>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <h3 className="text-xl font-bold mb-4 text-center md:text-right text-ansari-green">روابط سريعة</h3>
+                <div className="flex flex-col space-y-2">
+                  {navItems.map((item) => (
+                    <Link 
+                      key={item.path} 
+                      to={item.path} 
+                      className="text-ansari-white/80 hover:text-ansari-green transition-colors text-center md:text-right"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+              
+              <div>
+                <h3 className="text-xl font-bold mb-4 text-center md:text-right text-ansari-green">تواصل معي</h3>
+                <div className="flex space-x-4 space-x-reverse justify-center md:justify-end">
+                  <a 
+                    href="#" 
+                    className="h-10 w-10 rounded-full bg-ansari-darkgray flex items-center justify-center hover:bg-ansari-green transition-colors group"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-ansari-white/80 group-hover:text-white">
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                      <rect x="2" y="9" width="4" height="12"></rect>
+                      <circle cx="4" cy="4" r="2"></circle>
+                    </svg>
+                  </a>
+                  <a 
+                    href="#" 
+                    className="h-10 w-10 rounded-full bg-ansari-darkgray flex items-center justify-center hover:bg-ansari-green transition-colors group"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-ansari-white/80 group-hover:text-white">
+                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                    </svg>
+                  </a>
+                  <a 
+                    href="#" 
+                    className="h-10 w-10 rounded-full bg-ansari-darkgray flex items-center justify-center hover:bg-ansari-green transition-colors group"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-ansari-white/80 group-hover:text-white">
+                      <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                    </svg>
+                  </a>
+                </div>
+                
+                <div className="mt-4 text-center md:text-right">
+                  <p className="text-ansari-white/80">info@alansari.com</p>
+                  <p className="text-ansari-white/80">الرياض، المملكة العربية السعودية</p>
+                </div>
+              </div>
             </div>
           </div>
+          
+          <div className="divider mt-8"></div>
+          
+          <p className="text-sm text-center text-ansari-white/60">
+            تم تطويره بكل شغف وإبداع ❤️
+          </p>
         </div>
       </footer>
     </div>
