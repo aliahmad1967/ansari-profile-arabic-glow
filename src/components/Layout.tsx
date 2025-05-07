@@ -47,17 +47,17 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
   return (
     <div className="min-h-screen bg-ansari-black flex flex-col">
-      <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? 'bg-ansari-black/90 backdrop-blur-md shadow-lg shadow-black/20' : 'bg-ansari-darkgray'}`}>
+      <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? 'bg-ansari-black/90 backdrop-blur-md shadow-lg shadow-ansari-green/10' : 'bg-ansari-black'}`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between py-4">
+          <div className="flex items-center justify-between py-3">
             <Link to="/" className="flex items-center">
-              <div className="relative h-14 w-auto hover-glow group">
+              <div className="relative h-16 w-auto hover-glow group">
+                <div className="absolute -inset-2 bg-gradient-to-r from-ansari-green/20 to-ansari-blue/20 rounded-full blur-md opacity-70 group-hover:opacity-100 transition-all duration-300 animate-pulse-light"></div>
                 <img
                   src="/lovable-uploads/7b41069f-bc7e-451d-8c14-d82cb85687cf.png"
                   alt="الأنصاري"
-                  className="h-full w-auto object-contain group-hover:scale-110 transition-transform"
+                  className="h-full w-auto object-contain relative z-10 group-hover:scale-110 transition-transform duration-300"
                 />
-                <div className="absolute -inset-1 bg-ansari-green blur-md opacity-20 -z-10 group-hover:opacity-40 transition-opacity"></div>
               </div>
             </Link>
             
@@ -85,12 +85,12 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           
           {/* Mobile Navigation Menu */}
           {mobileMenuOpen && (
-            <nav className="md:hidden mt-4 pb-4 flex flex-col space-y-4 animate-fade-in">
+            <nav className="md:hidden pt-2 pb-4 flex flex-col space-y-3 animate-fade-in border-t border-ansari-green/20 mt-2">
               {navItems.map((item) => (
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`nav-link block text-right py-2 px-3 rounded-md ${location.pathname === item.path ? 'active bg-ansari-darkgray' : ''}`}
+                  className={`nav-link block text-right py-3 px-4 rounded-md ${location.pathname === item.path ? 'active bg-ansari-darkgray' : ''}`}
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {item.label}
@@ -107,10 +107,10 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       {showScrollTop && (
         <button 
           onClick={scrollToTop}
-          className="fixed bottom-6 left-6 z-40 h-10 w-10 rounded-full bg-ansari-green text-white flex items-center justify-center hover:bg-opacity-90 transition-all hover:scale-110 animate-fade-in hover-glow"
+          className="fixed bottom-6 left-6 z-40 h-12 w-12 rounded-full bg-ansari-green/80 backdrop-blur-sm text-white flex items-center justify-center hover:bg-ansari-green transition-all hover:scale-110 animate-fade-in hover-glow shadow-lg shadow-ansari-green/30"
           aria-label="Scroll to top"
         >
-          <ChevronUp size={20} />
+          <ChevronUp size={24} />
         </button>
       )}
       
@@ -119,18 +119,21 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         
         {/* Animated elements */}
         <div className="absolute bottom-0 left-0 w-full">
-          <div className="h-1 w-full bg-gradient-to-r from-ansari-green via-ansari-blue to-ansari-purple bg-[length:200%_100%] animate-pan-background"></div>
+          <div className="h-1 w-full bg-gradient-to-r from-transparent via-ansari-green/30 to-transparent bg-[length:200%_100%] animate-pan-background"></div>
         </div>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="flex flex-col md:flex-row md:justify-between items-center">
             <div className="mb-8 md:mb-0">
-              <Link to="/" className="flex items-center justify-center md:justify-start hover-glow">
-                <img 
-                  src="/lovable-uploads/7b41069f-bc7e-451d-8c14-d82cb85687cf.png" 
-                  alt="الأنصاري"
-                  className="h-12"
-                />
+              <Link to="/" className="flex items-center justify-center md:justify-start hover-glow group">
+                <div className="relative">
+                  <div className="absolute -inset-2 bg-gradient-to-r from-ansari-green/20 to-ansari-blue/20 rounded-full blur-md opacity-50 group-hover:opacity-80 transition-all duration-300"></div>
+                  <img 
+                    src="/lovable-uploads/7b41069f-bc7e-451d-8c14-d82cb85687cf.png" 
+                    alt="الأنصاري"
+                    className="h-12 relative z-10"
+                  />
+                </div>
               </Link>
               <p className="text-ansari-white/70 mt-4 text-center md:text-right">
                 © {new Date().getFullYear()} الأنصاري. جميع الحقوق محفوظة

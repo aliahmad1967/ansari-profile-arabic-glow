@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -60,34 +61,34 @@
   body {
     @apply bg-ansari-black text-ansari-white font-tajawal;
     background-image: 
-      radial-gradient(circle at 10% 20%, rgba(40, 40, 40, 0.2) 0%, transparent 30%),
-      radial-gradient(circle at 90% 80%, rgba(40, 40, 40, 0.2) 0%, transparent 30%);
+      radial-gradient(circle at 10% 20%, rgba(76, 175, 80, 0.08) 0%, transparent 35%),
+      radial-gradient(circle at 90% 80%, rgba(76, 175, 80, 0.08) 0%, transparent 35%);
   }
 }
 
 @layer components {
   .section-container {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24;
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-20 lg:py-24;
   }
   
   .section-title {
-    @apply text-4xl font-bold mb-10 text-right relative after:content-[''] after:absolute after:right-0 after:-bottom-3 after:w-20 after:h-1 after:bg-ansari-green after:rounded;
+    @apply text-3xl md:text-4xl font-bold mb-8 md:mb-10 text-right relative after:content-[''] after:absolute after:right-0 after:-bottom-3 after:w-16 md:after:w-20 after:h-1 after:bg-ansari-green after:rounded;
   }
   
   .nav-link {
-    @apply transition-colors duration-200 text-lg hover:text-ansari-green hover:scale-105 transform;
+    @apply transition-all duration-300 text-base sm:text-lg font-medium hover:text-ansari-green hover:scale-105 transform relative;
   }
   
   .nav-link.active {
-    @apply text-ansari-green font-medium relative after:content-[''] after:absolute after:-bottom-1 after:right-1/2 after:w-2 after:h-2 after:bg-ansari-green after:rounded-full after:transform after:translate-x-1/2;
+    @apply text-ansari-green font-medium relative after:content-[''] after:absolute after:-bottom-1 after:right-1/2 after:w-2 after:h-2 after:bg-ansari-green after:rounded-full after:transform after:translate-x-1/2 after:animate-pulse-light;
   }
   
   .btn-primary {
-    @apply bg-ansari-green hover:bg-opacity-90 text-white font-bold py-3 px-6 rounded-md transition-all duration-300 hover:shadow-lg hover:shadow-ansari-green/30 hover:-translate-y-1;
+    @apply bg-ansari-green hover:bg-opacity-90 text-white font-bold py-3 px-6 rounded-md transition-all duration-300 hover:shadow-lg hover:shadow-ansari-green/30 hover:-translate-y-1 backdrop-blur-sm relative overflow-hidden after:content-[''] after:absolute after:inset-0 after:bg-white after:opacity-0 after:hover:opacity-20 after:transition-opacity;
   }
   
   .glass-card {
-    @apply bg-ansari-darkgray bg-opacity-70 backdrop-blur-sm border border-white/10 shadow-xl;
+    @apply bg-ansari-darkgray bg-opacity-70 backdrop-blur-sm border border-white/10 shadow-xl rounded-lg overflow-hidden;
   }
   
   .gradient-text {
@@ -133,7 +134,7 @@
   
   .neon-text {
     @apply relative text-ansari-green;
-    text-shadow: 0 0 5px rgba(76, 175, 80, 0.7), 0 0 10px rgba(76, 175, 80, 0.5);
+    text-shadow: 0 0 5px rgba(76, 175, 80, 0.7), 0 0 10px rgba(76, 175, 80, 0.5), 0 0 20px rgba(76, 175, 80, 0.3);
   }
   
   .animated-gradient-bg {
@@ -238,11 +239,61 @@
     position: relative;
     overflow: hidden;
   }
+
+  /* New responsive helpers */
+  .responsive-container {
+    @apply w-full px-4 sm:px-6 md:px-8 max-w-7xl mx-auto;
+  }
+
+  .logo-glow {
+    @apply relative;
+  }
+  
+  .logo-glow::after {
+    content: '';
+    @apply absolute -inset-4 bg-ansari-green/20 rounded-full blur-xl opacity-0 transition-opacity duration-500 -z-10;
+  }
+  
+  .logo-glow:hover::after {
+    @apply opacity-100;
+  }
+  
+  .card-hover-effect {
+    @apply transition-all duration-500 hover:shadow-lg hover:shadow-ansari-green/20;
+  }
+  
+  .text-gradient-green-blue {
+    @apply bg-gradient-to-r from-ansari-green via-ansari-teal to-ansari-blue bg-clip-text text-transparent;
+  }
 }
 
 @layer utilities {
   .backface-hidden {
     backface-visibility: hidden;
+  }
+  
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .text-shadow-sm {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+  
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+  
+  .text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 5px currentColor;
+  }
+  
+  .break-word {
+    word-break: break-word;
   }
 }
 
@@ -325,4 +376,9 @@
   100% {
     clip: rect(39px, 9999px, 40px, 0);
   }
+}
+
+@keyframes pan-background {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
 }
