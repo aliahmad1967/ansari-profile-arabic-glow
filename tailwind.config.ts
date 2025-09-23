@@ -1,5 +1,6 @@
 
 import type { Config } from "tailwindcss";
+import defaultTheme from 'tailwindcss/defaultTheme';
 
 export default {
 	darkMode: ["class"],
@@ -20,7 +21,8 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				tajawal: ['Tajawal', 'sans-serif'],
+        sans: ['Cairo', ...defaultTheme.fontFamily.sans], // Set Cairo as the default sans-serif font
+				tajawal: ['Tajawal', 'sans-serif'], // This can be kept if needed for specific elements
 			},
 			colors: {
 				border: 'hsl(var(--border))',

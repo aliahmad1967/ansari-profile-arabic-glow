@@ -13,6 +13,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     { path: '/', label: 'الرئيسية' },
     { path: '/about', label: 'عنّي' },
     { path: '/portfolio', label: 'المشاريع' },
+    { path: '/books', label: 'كتبي' }, // New item
     { path: '/services', label: 'الخدمات' },
     { path: '/contact', label: 'اتصل بي' },
   ];
